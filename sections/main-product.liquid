@@ -1,0 +1,17 @@
+<div class="go-wrap">
+  <div class="go-card" style="padding:16px;">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;">
+    {% endif %}
+    <h1 style="font-size:20px;margin:14px 0 6px;">{{ product.title }}</h1>
+    <div class="go-card-price" style="font-size:18px;margin-bottom:12px;">{{ product.price | money }}</div>
+    {% form 'product', product %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="go-pill active" style="width:100%;cursor:pointer;">Add to Cart</button>
+    {% endform %}
+    <div style="margin-top:16px;font-size:14px;color:var(--go-muted);line-height:1.5;">{{ product.description }}</div>
+  </div>
+</div>
+{% schema %}
+{ "name": "Main Product", "settings": [] }
+{% endschema %}
