@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "storefront": { "type": "gearorbit-storefront", "settings": {} }
+  },
+  "order": ["storefront"]
+}
