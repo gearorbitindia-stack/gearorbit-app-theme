@@ -1,7 +1,7 @@
 <div class="go-wrap">
   <div class="go-switcher">
     <a href="{{ routes.root_url }}" class="go-pill active">Watches</a>
-    <a href="/collections/all" class="go-pill">TechHub</a>
+    <a href="{{ routes.all_products_collection_url }}" class="go-pill">TechHub</a>
   </div>
 
   <form action="{{ routes.search_url }}" method="get" class="go-search">
@@ -11,7 +11,7 @@
 
   <h2 class="go-section-title">Shop by collection</h2>
   <div class="go-chips">
-    <a href="/collections/all" class="go-chip active">All</a>
+    <a href="{{ routes.all_products_collection_url }}" class="go-chip active">All</a>
     {% for collection in collections limit: 8 %}
       <a href="{{ collection.url }}" class="go-chip">{{ collection.title }}</a>
     {% endfor %}
