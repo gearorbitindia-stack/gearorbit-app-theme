@@ -1,0 +1,21 @@
+<div class="go-wrap">
+  <h1 class="go-section-title">{{ collection.title }}</h1>
+  <div class="go-grid">
+    {% for product in collection.products %}
+      <a href="{{ product.url }}" class="go-card">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+        {% endif %}
+        <div class="go-card-body">
+          <div class="go-card-title">{{ product.title }}</div>
+          <div class="go-card-price">{{ product.price | money }}</div>
+        </div>
+      </a>
+    {% else %}
+      <p>No products found in this collection.</p>
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{ "name": "Main Collection", "settings": [] }
+{% endschema %}
