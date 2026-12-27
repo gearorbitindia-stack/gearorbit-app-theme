@@ -1,0 +1,28 @@
+<div class="go-wrap">
+  <form action="{{ routes.search_url }}" method="get" class="go-search">
+    <input type="search" name="q" placeholder="Search watches, smartwatches..." value="{{ search.terms | escape }}">
+  </form>
+  {% if search.performed %}
+    <h1 class="go-section-title">Results for "{{ search.terms }}"</h1>
+    <div class="go-grid">
+      {% for item in search.results %}
+        {% if item.object_type == 'product' %}
+          <a href="{{ item.url }}" class="go-card">
+            {% if item.featured_image %}
+              <img src="{{ item.featured_image | image_url: width: 600 }}" alt="{{ item.title | escape }}" loading="lazy">
+            {% endif %}
+            <div class="go-card-body">
+              <div class="go-card-title">{{ item.title }}</div>
+              <div class="go-card-price">{{ item.price | money }}</div>
+            </div>
+          </a>
+        {% endif %}
+      {% else %}
+        <p>No products found.</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% schema %}
+{ "name": "Main Search", "settings": [] }
+{% endschema %}
