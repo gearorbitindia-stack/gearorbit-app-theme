@@ -1,0 +1,27 @@
+<div class="go-wrap">
+  <h1 class="go-section-title">Your Cart</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="go-card" style="flex-direction:row;align-items:center;padding:10px;margin-bottom:10px;gap:12px;">
+          {% if item.image %}
+            <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" style="width:64px;height:64px;border-radius:8px;object-fit:cover;">
+          {% endif %}
+          <div style="flex:1;">
+            <div class="go-card-title">{{ item.product.title }}</div>
+            <div class="go-card-price">{{ item.final_line_price | money }}</div>
+          </div>
+          <div>Qty: {{ item.quantity }}</div>
+        </div>
+      {% endfor %}
+      <div style="margin:14px 0;font-weight:700;font-size:16px;">Subtotal: {{ cart.total_price | money }}</div>
+      <button type="submit" name="checkout" class="go-pill active" style="width:100%;cursor:pointer;">Checkout</button>
+    </form>
+  {% else %}
+    <p style="margin-bottom:12px;">Your cart is empty.</p>
+    <a href="{{ routes.all_products_collection_url }}" class="go-pill active" style="max-width:220px;">Shop Watches</a>
+  {% endif %}
+</div>
+{% schema %}
+{ "name": "Main Cart", "settings": [] }
+{% endschema %}
